@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEelaStore } from "@/store/useStore";
-import { useHydrated } from "@/hooks/useHydrated";
 import { cn } from "@/lib/utils";
 
 const ANNOUNCEMENTS = [
@@ -16,11 +15,9 @@ const ANNOUNCEMENTS = [
 export function AnnouncementBar() {
   const [index, setIndex] = useState(0);
   const pathname = usePathname();
-  const mounted = useHydrated();
   const experiencePhase = useEelaStore((s) => s.experiencePhase);
   const hideForCinematic =
     pathname === "/" &&
-    mounted &&
     (experiencePhase === "loading" || experiencePhase === "intro");
 
   useEffect(() => {
@@ -35,7 +32,7 @@ export function AnnouncementBar() {
       className={cn(
         "relative z-50 bg-espresso text-ivory h-8 flex items-center justify-center overflow-hidden px-4 transition-all duration-700 ease-out",
         hideForCinematic
-          ? "-translate-y-full opacity-0 pointer-events-none"
+          ? "-translate-y-full opacity-0 pointer-events-none -mb-8"
           : "translate-y-0 opacity-100"
       )}
     >

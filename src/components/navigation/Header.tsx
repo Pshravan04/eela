@@ -31,7 +31,6 @@ export function Header() {
 
   const hideForCinematic =
     isHome &&
-    mounted &&
     (experiencePhase === "loading" || experiencePhase === "intro");
 
   useEffect(() => {
@@ -57,7 +56,7 @@ export function Header() {
     <header
       onMouseLeave={() => setMegaOpen(false)}
       className={cn(
-        "sticky top-0 z-40 w-full transition-all duration-700 ease-out delay-150",
+        "sticky top-0 z-40 w-full transition-all duration-700 ease-out delay-300",
         hideForCinematic
           ? "-translate-y-3 opacity-0 pointer-events-none -mb-16 lg:-mb-[72px]"
           : isHome && !scrolled && !megaOpen
