@@ -15,6 +15,8 @@ import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { SearchOverlay } from "@/components/navigation/SearchOverlay";
 import { GlobalSoundListener } from "@/components/audio/GlobalSoundListener";
+import { LivePurchaseToast } from "@/components/conversion/LivePurchaseToast";
+import { StickyOfferCountdown } from "@/components/conversion/StickyOfferCountdown";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://eela-jewellery.example"),
@@ -48,6 +50,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <CartDrawer />
         <SearchOverlay />
+        <LivePurchaseToast />
+        <StickyOfferCountdown />
       </body>
     </html>
   );
